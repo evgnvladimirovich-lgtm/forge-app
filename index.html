@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#171020">
+  <meta name="description" content="FORGE — преврати повседневную жизнь в игру">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <title>FORGE</title>
+</head>
+<body>
+  <main id="app" class="app">
+    <header class="topbar">
+      <button class="icon-button" id="settingsBtn" aria-label="Настройки">•••</button>
+      <div class="brand"><span class="brand-mark">✦</span><span>FORGE</span></div>
+      <div class="balance" aria-label="Баланс"><span id="balance">0</span></div>
+    </header>
+
+    <section class="screen active" id="chatScreen" aria-label="Игровой чат">
+      <div class="chat-wallpaper"></div>
+      <div id="messages" class="messages"></div>
+      <form id="messageForm" class="composer">
+        <input id="messageInput" autocomplete="off" maxlength="80" placeholder="Название занятия…" aria-label="Название занятия">
+        <button type="submit" aria-label="Отправить">↑</button>
+      </form>
+    </section>
+
+    <section class="screen" id="shopScreen" aria-label="Магазин">
+      <div class="screen-heading"><h1>Магазин</h1><span class="subheading">Твои награды</span></div>
+      <div id="products" class="product-grid"></div>
+    </section>
+
+    <section class="screen" id="calendarScreen" aria-label="Календарь задач">
+      <div class="screen-heading"><h1>Календарь</h1></div>
+      <div class="calendar">
+        <div class="month-row"><button id="prevMonth" class="plain-button">‹</button><strong id="monthLabel"></strong><button id="nextMonth" class="plain-button">›</button></div>
+        <div class="weekdays"><span>Пн</span><span>Вт</span><span>Ср</span><span>Чт</span><span>Пт</span><span>Сб</span><span>Вс</span></div>
+        <div id="daysGrid" class="days-grid"></div>
+      </div>
+      <div class="task-heading"><h2 id="selectedDateLabel"></h2></div>
+      <div id="tasks" class="tasks"></div>
+      <form id="taskForm" class="composer task-composer">
+        <input id="taskInput" autocomplete="off" maxlength="100" placeholder="Добавить задачу…" aria-label="Название задачи">
+        <button type="submit" aria-label="Добавить">↑</button>
+      </form>
+    </section>
+  </main>
+
+  <dialog id="modal" class="modal"><div id="modalContent"></div></dialog>
+  <script src="app.js"></script>
+</body>
+</html>
